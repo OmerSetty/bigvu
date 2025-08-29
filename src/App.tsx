@@ -17,29 +17,28 @@ function App() {
         <CustomAppBar />
 
         <Box sx={{ py: 3, display: "flex", justifyContent: "center" }}>
-  {/* This container defines the column width and centers it responsively */}
-  <Container maxWidth="sm" disableGutters>
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "stretch", // children take full column width
-        gap: 1.5,
-      }}
-    >
-      <TextField fullWidth placeholder="Write your text here" variant="outlined" />
+          <Container maxWidth="sm" disableGutters>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "stretch",
+                gap: 1.5,
+              }}
+            >
+              <TextField multiline fullWidth placeholder="Write your text here" variant="outlined" />
 
-      {/* headline aligns with the left edge of the same column */}
-      <Typography variant="translationsHeadline">Translations</Typography>
+              <Typography variant="translationsHeadline">Translations</Typography>
 
-      <TextField
-        fullWidth
-        placeholder="No translations, start by selecting a text"
-        variant="outlined"
-      />
-    </Box>
-  </Container>
-</Box>
+              <Paper variant='translationBox'>
+                  <Typography variant="translationTextHolder" color="text.secondary">
+                    No translations, start by selecting a text
+                  </Typography>
+              </Paper>
+
+            </Box>
+          </Container>
+        </Box>
       </Box>
     </ThemeProvider>
   );

@@ -9,12 +9,16 @@ declare module '@mui/material/styles' {
   interface TypographyVariants {
     translationInfo: React.CSSProperties;
     translationsHeadline: React.CSSProperties;
-    cardSubHeadline: React.CSSProperties;
+    translationResult: React.CSSProperties;
+    translationBox: React.CSSProperties;
+    translationTextHolder: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
     translationInfo?: React.CSSProperties;
     translationsHeadline?: React.CSSProperties;
-    cardSubHeadline?: React.CSSProperties;
+    translationResult?: React.CSSProperties;
+    translationBox?: React.CSSProperties;
+    translationTextHolder?: React.CSSProperties;
   }
 }
 
@@ -23,7 +27,16 @@ declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     translationInfo: true;
     translationsHeadline: true;
-    cardSubHeadline: true;
+    translationResult: true;
+    translationBox: true;
+    translationTextHolder: true;
+  }
+}
+
+// 3) Allow <Paper variant="translationBox" /> in JSX
+declare module '@mui/material/Paper' {
+  interface PaperPropsVariantOverrides {
+    translationBox: true;
   }
 }
 
@@ -54,11 +67,12 @@ export const theme = createTheme({
       letterSpacing: "0px",
       color: '#253658'
     },
-    cardSubHeadline: {
-      ...defaultTheme.typography.body2,
-      display: 'block',
-      color: defaultTheme.palette.text.secondary,
-      textAlign: 'center',
+    translationTextHolder: {
+      fontWeight: 400,
+      fontSize: "16px",
+      lineHeight: "140%",
+      letterSpacing: "0px",
+      color: "#253658",
     },
   },
   components: {
@@ -93,10 +107,9 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           width: '653px',
-          height: '70px',
           backgroundColor: '#FFFFFF',
           borderRadius: '20px',
-          padding: '24px',
+          padding: '8px',
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
@@ -113,5 +126,35 @@ export const theme = createTheme({
         },
       },
     },
+    MuiPaper: {
+      defaultProps: {
+        elevation: 0,
+      },
+      variants: [
+        {
+          props: { variant: 'translationBox' },
+          style: {
+            width: '653px',
+            backgroundColor: '#4481FD14',
+            borderRadius: '20px',
+            padding: '24px',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: '10px',
+            "& fieldset": {
+              border: "none",
+            },
+            "&:hover fieldset": {
+              border: "none",
+            },
+            "&.Mui-focused fieldset": {
+              border: "none",
+            },
+          },
+        },
+      ],
+    }
+    
   },
 } as IThemeOptions);
