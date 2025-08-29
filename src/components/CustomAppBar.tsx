@@ -22,13 +22,11 @@ const CustomAppBar: React.FC = () => {
       <Toolbar sx={{ display: "flex" }}>
         <Box sx={{ flex: 1 }} />
 
-        {/* Centered Undo/Redo */}
         <Box sx={{ flex: 0, display: "flex", gap: 3 }}>
           <Button endIcon={<UndoSvg />}>Undo</Button>
           <Button startIcon={<RedoSvg />}>Redo</Button>
         </Box>
 
-        {/* Right status pills */}
         <Box sx={{ flex: 1, display: "flex", justifyContent: "flex-end", gap: 2 }}>
           <Typography variant="translationInfo">0 words</Typography>
           <Typography variant="translationInfo">No text to detect</Typography>
