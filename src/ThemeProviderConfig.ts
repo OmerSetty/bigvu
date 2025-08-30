@@ -10,14 +10,16 @@ declare module '@mui/material/styles' {
     translationInfo: React.CSSProperties;
     translationsHeadline: React.CSSProperties;
     translationResult: React.CSSProperties;
-    translationBox: React.CSSProperties;
+    translationBoxEmpty: React.CSSProperties;
+    translationBoxNonEmpty: React.CSSProperties;
     translationTextHolder: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
     translationInfo?: React.CSSProperties;
     translationsHeadline?: React.CSSProperties;
     translationResult?: React.CSSProperties;
-    translationBox?: React.CSSProperties;
+    translationBoxEmpty?: React.CSSProperties;
+    translationBoxNonEmpty?: React.CSSProperties;
     translationTextHolder?: React.CSSProperties;
   }
 }
@@ -28,7 +30,8 @@ declare module '@mui/material/Typography' {
     translationInfo: true;
     translationsHeadline: true;
     translationResult: true;
-    translationBox: true;
+    translationBoxEmpty: true;
+    translationBoxNonEmpty: true;
     translationTextHolder: true;
   }
 }
@@ -36,7 +39,8 @@ declare module '@mui/material/Typography' {
 // 3) Allow <Paper variant="translationBox" /> in JSX
 declare module '@mui/material/Paper' {
   interface PaperPropsVariantOverrides {
-    translationBox: true;
+    translationBoxEmpty: true;
+    translationBoxNonEmpty: true;
   }
 }
 
@@ -123,6 +127,9 @@ export const theme = createTheme({
           "&.Mui-focused fieldset": {
             border: "none",
           },
+          "& ::selection": {
+            backgroundColor: "#00ABFE4D",
+          },
         },
       },
     },
@@ -132,7 +139,7 @@ export const theme = createTheme({
       },
       variants: [
         {
-          props: { variant: 'translationBox' },
+          props: { variant: 'translationBoxEmpty' },
           style: {
             width: '653px',
             backgroundColor: '#4481FD14',
@@ -153,8 +160,58 @@ export const theme = createTheme({
             },
           },
         },
+        {
+          props: { variant: 'translationBoxNonEmpty' },
+          style: {
+            width: '653px',
+            backgroundColor: '#FFFFFF',
+            borderRadius: '20px',
+            padding: '24px',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: '10px',
+            "& fieldset": {
+              border: "none",
+            },
+            "&:hover fieldset": {
+              border: "none",
+            },
+            "&.Mui-focused fieldset": {
+              border: "none",
+            },
+          },
+        },
       ],
-    }
+    },
+    MuiMenu: {
+      styleOverrides: {
+        paper: {
+          borderRadius: "10px",
+          padding: "12px 0",
+          backgroundColor: "#FFFFFF",
+          boxShadow: "0px 24px 48px rgba(0, 0, 0, 0.12)",
+          minWidth: "288px",   // Hug width
+          minHeight: "188px",  // Hug height
+        },
+        list: {
+          padding: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
+        },
+      },
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          padding: "8px 16px",
+          "&:hover": {
+            backgroundColor: "rgba(25, 118, 210, 0.08)", // subtle hover, adjust to figma
+          },
+        },
+      },
+    },
     
   },
 } as IThemeOptions);

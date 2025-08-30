@@ -9,7 +9,11 @@ import Typography from "@mui/material/Typography";
 import { ReactComponent as UndoSvg } from "../icons/Undo.svg";
 import { ReactComponent as RedoSvg } from "../icons/Redo.svg";
 
-const CustomAppBar: React.FC = () => {
+interface CustomAppBarProps {
+  wordsAmount: number;
+}
+
+const CustomAppBar: React.FC<CustomAppBarProps> = ({wordsAmount}) => {
   return (
     <AppBar
       position="static"
@@ -28,7 +32,7 @@ const CustomAppBar: React.FC = () => {
         </Box>
 
         <Box sx={{ flex: 1, display: "flex", justifyContent: "flex-end", gap: 2 }}>
-          <Typography variant="translationInfo">0 words</Typography>
+          <Typography variant="translationInfo">{wordsAmount} words</Typography>
           <Typography variant="translationInfo">No text to detect</Typography>
         </Box>
       </Toolbar>
