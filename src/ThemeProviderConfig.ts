@@ -195,7 +195,7 @@ export const theme = createTheme({
       styleOverrides: {
         paper: {
           borderRadius: "10px",
-          padding: "12px 0",
+          // padding: "12px 0",
           backgroundColor: "#FFFFFF",
           boxShadow: "0px 24px 48px rgba(0, 0, 0, 0.12)",
           minWidth: "288px",
@@ -205,14 +205,20 @@ export const theme = createTheme({
           padding: 0,
           display: "flex",
           flexDirection: "column",
-          gap: "8px",
+          color: '#253658',
+          fontFamily: "Inter, sans-serif",
+          fontWeight: 400,
+          fontStyle: "normal",
+          fontSize: "14px",
+          lineHeight: "140%",
+          letterSpacing: "0px",
         },
       },
     },
     MuiMenuItem: {
       styleOverrides: {
         root: {
-          padding: "8px 16px",
+          padding: "8px 24px",
           "&:hover": {
             backgroundColor: "rgba(25, 118, 210, 0.08)",
           },
