@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Box, TextField, Menu, MenuItem, Divider } from "@mui/material";
 import { translate } from "../api/translate";
 import { textIndices, Translation } from "../App";
-
+import { ParentEntry, useMenuLanguages } from "../hooks/useMenuLanguages";
 
 interface InputTextProps {
   inputText: string;
@@ -11,20 +11,17 @@ interface InputTextProps {
   hoveredIndices: textIndices;
 }
 
-const LANGS = [
-  { label: "English", code: "en" },
-  { label: "French", code: "fr" },
-  { label: "Spanish", code: "es" },
-  { label: "Chinese", code: "zh-CN" },
-  { label: "Yiddish", code: "yi" },
-];
-
 const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslations, hoveredIndices}) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
   const [selectedText, setSelectedText] = useState<{ text: string; start: number; end: number }>({ text: "", start: 0, end: 0 });
   
   const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
+
+  const { loading, error, parents, groups } = useMenuLanguages();
+  const [submenuAnchor, setSubmenuAnchor] = useState<null | HTMLElement>(null);
+  const [submenuFor, setSubmenuFor] = useState<string | null>(null);
+
 
   useEffect(() => {
     const el = inputRef.current as HTMLTextAreaElement | null;
@@ -94,6 +91,20 @@ const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslat
     setTranslations([]);
   };
 
+  const openSubmenu = (e: React.MouseEvent<HTMLElement>, hasVariants: boolean, parent: ParentEntry) => {
+    if (hasVariants) {
+      setSubmenuFor(parent.base);
+      setSubmenuAnchor(e.currentTarget);
+    } else {
+      handleLanguageClicked(parent.label, parent.code);
+    }
+
+  };
+  const closeSubmenu = () => {
+    setSubmenuFor(null);
+    setSubmenuAnchor(null);
+  };
+
   return (
     <Box>
       <TextField
@@ -128,17 +139,64 @@ const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslat
         disableEnforceFocus
         disableRestoreFocus
       >
-        {LANGS.map((lang, i) => (
-          <React.Fragment key={lang.code}>
-            <MenuItem onClick={() => handleLanguageClicked(lang.label, lang.code)}>
-              {lang.label}
+        {loading && <MenuItem disabled>Loading languages…</MenuItem>}
+        {/* {error && !loading && <MenuItem disabled>Failed to load languages</MenuItem>} */}
+
+        {!loading &&
+          !error &&
+          parents.map((parent, i) => {
+            const variants = groups[parent.base] || [];
+            const hasVariants = variants.length > 1;
+
+            return (
+              <Box key={`${parent.base}-${i}`}>
+                <MenuItem
+                  onClick={(e) => openSubmenu(e, hasVariants, parent)}
+                  sx={{ justifyContent: "space-between" }}
+                >
+                  {parent.label}
+                  {hasVariants && (
+                    <Box component="span" sx={{ color: "#4481FD", fontWeight: "bold" }}>
+                      ▸
+                    </Box>
+                  )}
+                </MenuItem>
+                {i < parents.length - 1 && (
+                  <Box>
+                    <Divider sx={{ borderBottomWidth: 2, margin: 0 }} />
+                  </Box>
+                )}
+              </Box>
+            );
+          })}
+      </Menu>
+
+      <Menu
+        open={Boolean(submenuAnchor)}
+        anchorEl={submenuAnchor}
+        onClose={closeSubmenu}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "left" }}
+        sx={{ml: '8px'}}
+      >
+        {(submenuFor ? groups[submenuFor] : []).map((v, j, arr) => (
+          <Box>
+            <MenuItem
+              key={`${v.code}-${j}`}
+              onClick={() => {
+                handleLanguageClicked(v.language, v.code);
+                closeSubmenu();
+              }}
+              divider={j < arr.length - 1}
+            >
+              {v.language}
             </MenuItem>
-            {i < LANGS.length - 1 && (
+            {j < arr.length - 1 && (
               <Box>
-                <Divider sx={{ borderBottomWidth: 2, margin: 0 /* or 3, etc. */ }} />
+                <Divider sx={{ borderBottomWidth: 1, margin: 0 }} />
               </Box>
             )}
-          </React.Fragment>
+          </Box>
         ))}
       </Menu>
     </Box>

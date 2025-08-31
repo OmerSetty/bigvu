@@ -192,6 +192,35 @@ export const theme = createTheme({
       ],
     },
     MuiMenu: {
+      defaultProps: {
+      disableAutoFocus: true,
+      disableEnforceFocus: true,
+      disableRestoreFocus: true,
+      slotProps: {
+        paper: {
+          sx: {
+            borderRadius: "10px",
+            backgroundColor: "#FFFFFF",
+            boxShadow: "0px 24px 48px rgba(0, 0, 0, 0.12)",
+            minWidth: 288,
+            minHeight: 188,
+          },
+        },
+        list: {
+          sx: {
+            p: 0,
+            display: "flex",
+            flexDirection: "column",
+            color: '#253658',
+            fontFamily: "Inter, sans-serif",
+            fontWeight: 400,
+            fontSize: 14,
+            lineHeight: "140%",
+            letterSpacing: 0,
+          },
+        },
+      },
+    },
       styleOverrides: {
         paper: {
           borderRadius: "10px",
@@ -229,7 +258,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           position: "absolute",
-          left: `calc(-1 * ${theme.spacing(12)})`,
+          right: `calc(100% + ${theme.spacing(1.5)})`,
           backgroundColor: "#4481FD99",
           color: "#fff",
           fontWeight: "bold",
