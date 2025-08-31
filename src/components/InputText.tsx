@@ -1,48 +1,77 @@
 import React, { useState, useRef } from "react";
 import { Box, TextField, Menu, MenuItem, Divider } from "@mui/material";
+import { translate } from "../api/translate";
+import { Translation } from "../App";
 
 
 interface InputTextProps {
   inputText: string;
   setInputText: (value: string) => void;
-  setTranslations: (value: string[] | ((prev: string[]) => string[])) => void;
+  setTranslations: React.Dispatch<React.SetStateAction<Translation[]>>;
 }
 
-const InputText: React.FC<InputTextProps> = ({ inputText, setInputText, setTranslations }) => {
+const LANGS = [
+  { label: "English", code: "en" },
+  { label: "French", code: "fr" },
+  { label: "Spanish", code: "es" },
+  { label: "Chinese", code: "zh-CN" },
+  { label: "Yiddish", code: "yi" },
+];
+
+const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslations}) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [anchorPos, setAnchorPos] = React.useState<{ top: number; left: number } | null>(null);
-  const [selectedText, setSelectedText] = useState('');
+  const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
+  const [selectedText, setSelectedText] = useState("");
   const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
 
   const handleOpenMenu = (e: React.MouseEvent) => {
-    console.log("in handleOpenMenu");
     const el = inputRef.current as HTMLTextAreaElement | null;
     if (!el) return;
     const start = el.selectionStart ?? 0;
     const end = el.selectionEnd ?? 0;
-    if (end != start) {
-      const newSelectedText = start < end ? inputText.slice(start, end) : inputText.slice(end, start);
+
+    if (end !== start) {
+      const newSelectedText =
+        start < end ? inputText.slice(start, end) : inputText.slice(end, start);
       setSelectedText(newSelectedText);
       setMenuOpen(true);
-      setAnchorPos({ top: e.clientY + window.scrollY, left: e.clientX + window.scrollX });
+      setAnchorPos({
+        top: e.clientY + window.scrollY,
+        left: e.clientX + window.scrollX,
+      });
       requestAnimationFrame(() => el.focus());
-
     } else {
       setMenuOpen(false);
     }
   };
 
-  const handleLanguageClicked = (language: string) => {
-    const el = inputRef.current as HTMLTextAreaElement | null;
-    if (!el) return;
-    console.log("in handleLanguageClicked");
-    console.log("language: " + language);
-    setTranslations((prevTranslations: string[]) => [...prevTranslations, selectedText + ' ' + language]);
-    setMenuOpen(false);
+  const handleLanguageClicked = async (label: string, code: string) => {
+    try {
+      setMenuOpen(false);
+      if (!selectedText.trim()) return;
+
+      const id = (crypto as any)?.randomUUID?.() ?? String(Date.now());
+      setTranslations((prev) => [...prev, { id, label, translatedText: "", status: "loading" }]);
+
+      const translatedText = await translate({
+        text: selectedText,
+        to: code,
+      });
+
+      setTranslations((prev) =>
+        prev.map((translation) => (translation.id === id ? { ...translation, translatedText, status: "done" } : translation))
+      );
+      
+    } catch (e) {
+      console.error("translate failed:", e);
+      setTranslations((prev) =>
+        prev.map((t) => (t.id && t.status === "loading" ? { ...t, status: "error" } : t))
+      );
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    setInputText(e.target.value)
+    setInputText(e.target.value);
     setTranslations([]);
   };
 
@@ -57,40 +86,27 @@ const InputText: React.FC<InputTextProps> = ({ inputText, setInputText, setTrans
         inputRef={inputRef}
         onChange={handleInputChange}
         onMouseUp={handleOpenMenu}
-        />
-      <Menu
-          open={menuOpen}
-          onClose={() => setMenuOpen(false)}
-          anchorReference="anchorPosition"
-          anchorPosition={
-            anchorPos ? { top: anchorPos.top, left: anchorPos.left } : undefined
-          }
-          disableAutoFocus
-          disableEnforceFocus
-          disableRestoreFocus
+        onDragStart={(e) => e.preventDefault()}
+      />
 
-          >
-          <MenuItem onClick={() => handleLanguageClicked('UPPERCASE')}>
-            UPPERCASE
+      <Menu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        anchorReference="anchorPosition"
+        anchorPosition={
+          anchorPos ? { top: anchorPos.top, left: anchorPos.left } : undefined
+        }
+        disableAutoFocus
+        disableEnforceFocus
+        disableRestoreFocus
+      >
+        {LANGS.map((lang, i) => (
+          <MenuItem key={i} onClick={() => handleLanguageClicked(lang.label, lang.code)} divider={i < LANGS.length - 1}>
+            {lang.label}
           </MenuItem>
-          <Divider />
-          <MenuItem onClick={() => handleLanguageClicked('lowercase')}>
-            lowercase
-          </MenuItem>
-          <Divider />
-          <MenuItem onClick={() => handleLanguageClicked('Title Case')}>
-            Title Case
-          </MenuItem>
-          <Divider />
-          <MenuItem onClick={() => handleLanguageClicked('Wrap with **bold**')}>
-            Wrap with **bold**
-          </MenuItem>
-          <Divider />
-          <MenuItem onClick={() => handleLanguageClicked('Delete selection')}>
-            Delete selection
-          </MenuItem>
-        </Menu>
-      </Box>
+        ))}
+      </Menu>
+    </Box>
   );
 };
 

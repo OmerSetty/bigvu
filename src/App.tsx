@@ -1,19 +1,25 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ThemeProvider } from "@mui/material/styles";
-import { Container, CssBaseline } from "@mui/material";
+import { Chip, Container, CssBaseline, Skeleton } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import TextField from "@mui/material/TextField";
 import Paper from "@mui/material/Paper";
 
 import { theme } from "./ThemeProviderConfig";
 import CustomAppBar from "./components/CustomAppBar";
 import InputText from "./components/InputText";
 
+export type Translation = {
+  id: string;
+  label: string;
+  translatedText: string;
+  status: "loading" | "done" | "error";
+};
+
 function App() {
 
   const [inputText, setInputText] = useState('');
-  const [translations, setTranslations] = useState<string[]>([]);
+  const [translations, setTranslations] = useState<Translation[]>([]);
   
 
   return (
@@ -34,20 +40,45 @@ function App() {
               
             <InputText inputText={inputText} setInputText={setInputText} setTranslations={setTranslations}/>
 
-            <Typography variant="translationsHeadline">Translations</Typography>
+            <Typography variant="translationsHeadline" sx={{ mt: 3 }}>
+              Translations
+            </Typography>
 
-            {translations.length == 0 ? 
-              <Paper variant='translationBoxEmpty'>
-                <Typography variant="translationTextHolder" color="text.secondary">
-                  No translations, start by selecting a text
-                </Typography>
-              </Paper> : translations.map(translation => (
-              <Paper variant='translationBoxNonEmpty'>
-                <Typography variant="translationTextHolder" color="text.secondary">
-                  {translation}
-                </Typography>
-              </Paper>))
-            }
+              {translations.length === 0 ? (
+                <Paper variant="translationBoxEmpty">
+                  <Typography variant="translationTextHolder" color="text.secondary">
+                    No translations, start by selecting a text
+                  </Typography>
+                </Paper>
+              ) : (
+                translations.map((translation) => (
+                  <Box key={translation.id} sx={{ position: "relative", mt: 2 }}>
+                    {translation.status !== "loading" && (
+                      <Chip label={translation.label} sx={{ mb: 1 }} />
+                    )}
+
+                    <Paper
+                      variant={translation.status === "loading" ? "translationBoxLoading" : "translationBoxNonEmpty"}
+                      sx={{ p: 2, display: "flex", flexDirection: "column", gap: 1 }}>
+                      {translation.status === "loading" ? (
+                        <>
+                          <Skeleton variant="rounded" height={12} />
+                          <Skeleton variant="rounded" width="80%" height={12} />
+                        </>
+                      ) : translation.status === "error" ? (
+                        <Typography variant="translationTextHolder" color="error">
+                          Translation error
+                        </Typography>
+                      ) : (
+                        <Typography variant="translationTextHolder" color="text.secondary">
+                          {translation.translatedText}
+                        </Typography>
+                      )}
+                    </Paper>
+                  </Box>
+                ))
+              )}
+
 
             </Box>
           </Container>

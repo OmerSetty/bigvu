@@ -4,7 +4,6 @@ const defaultTheme = createTheme();
 
 interface IThemeOptions extends ThemeOptions { }
 
-// 1) Tell TS that Typography has these custom variants
 declare module '@mui/material/styles' {
   interface TypographyVariants {
     translationInfo: React.CSSProperties;
@@ -24,7 +23,6 @@ declare module '@mui/material/styles' {
   }
 }
 
-// 2) Allow <Typography variant="translationInfo" /> in JSX
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     translationInfo: true;
@@ -36,11 +34,11 @@ declare module '@mui/material/Typography' {
   }
 }
 
-// 3) Allow <Paper variant="translationBox" /> in JSX
 declare module '@mui/material/Paper' {
   interface PaperPropsVariantOverrides {
     translationBoxEmpty: true;
     translationBoxNonEmpty: true;
+    translationBoxLoading: true;
   }
 }
 
@@ -182,6 +180,15 @@ export const theme = createTheme({
             },
           },
         },
+        {
+          props: { variant: "translationBoxLoading" },
+          style: {
+            backgroundColor: "#4481FD14",
+            borderRadius: "20px",
+            padding: "24px",
+            opacity: 0.7,
+          },
+        },
       ],
     },
     MuiMenu: {
@@ -191,8 +198,8 @@ export const theme = createTheme({
           padding: "12px 0",
           backgroundColor: "#FFFFFF",
           boxShadow: "0px 24px 48px rgba(0, 0, 0, 0.12)",
-          minWidth: "288px",   // Hug width
-          minHeight: "188px",  // Hug height
+          minWidth: "288px",
+          minHeight: "188px",
         },
         list: {
           padding: 0,
@@ -207,11 +214,37 @@ export const theme = createTheme({
         root: {
           padding: "8px 16px",
           "&:hover": {
-            backgroundColor: "rgba(25, 118, 210, 0.08)", // subtle hover, adjust to figma
+            backgroundColor: "rgba(25, 118, 210, 0.08)",
           },
         },
       },
     },
-    
+    MuiChip: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          position: "absolute",
+          left: `calc(-1 * ${theme.spacing(12)})`,
+          backgroundColor: "#4481FD99",
+          color: "#fff",
+          fontWeight: "bold",
+          height: 28,
+          borderRadius: 0,
+          clipPath:
+            "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)",
+          "& .MuiChip-label": {
+            paddingLeft: '12px',
+            paddingRight: '29px',
+          },
+        }),
+        label: {
+          fontWeight: 600,
+          fontSize: '12px',
+          lineHeight: '24px',
+          letterSpacing: 0,
+          textAlign: 'center',
+          color: '#FFFFFF',
+        },
+      },
+    },
   },
 } as IThemeOptions);

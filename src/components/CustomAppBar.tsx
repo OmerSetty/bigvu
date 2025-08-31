@@ -5,7 +5,6 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 
-// import your SVGs as React components
 import { ReactComponent as UndoSvg } from "../icons/Undo.svg";
 import { ReactComponent as RedoSvg } from "../icons/Redo.svg";
 
