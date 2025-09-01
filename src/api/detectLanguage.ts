@@ -3,7 +3,7 @@ export async function detectLanguage(text: string) {
   const options = {
       method: 'POST',
       headers: {
-          'x-rapidapi-key': 'ccefae3548msh1b68b841b6ca9f7p1a7a77jsn99cbf13f6f4c',
+          'x-rapidapi-key': 'bc04e1b35amshc949376ab164e8ep137971jsn3445b199c6f6',
           'x-rapidapi-host': 'google-translate113.p.rapidapi.com',
           'Content-Type': 'application/json'
       },

@@ -1,4 +1,4 @@
-import { Box, Paper, Typography, Chip, Skeleton } from "@mui/material";
+import { Paper, Typography } from "@mui/material";
 import TranslationItem from "./TranslationItem";
 import { Translation, textIndices } from "../App";
 
@@ -18,7 +18,7 @@ const TranslationsList: React.FC<TranslationsListProps> = ({
   if (translations.length === 0) {
     return (
       <Paper variant="translationBoxEmpty">
-        <Typography variant="translationTextHolder" color="text.secondary">
+        <Typography variant="translationTextHolder">
           No translations, start by selecting a text
         </Typography>
       </Paper>

@@ -52,6 +52,13 @@ const InputText: React.FC<InputTextProps> = ({ textBind, setTranslations, hovere
     }
   }, [hoveredIndices, inputRef]);
 
+  useEffect(() => {
+    if ((menuOpen || submenuAnchor) && inputRef.current && selectedText.start !== selectedText.end) {
+      inputRef.current.focus({ preventScroll: true });
+      inputRef.current.setSelectionRange?.(selectedText.start, selectedText.end);
+    }
+  }, [menuOpen, submenuAnchor, inputRef, selectedText]);
+
   const handleOpenMenu = (e: React.MouseEvent) => {
     const el = inputRef.current as HTMLTextAreaElement | null;
     if (!el) return;
