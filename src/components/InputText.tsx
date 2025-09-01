@@ -4,19 +4,35 @@ import { translate } from "../api/translate";
 import { textIndices, Translation } from "../App";
 import { ParentEntry, useMenuLanguages } from "../hooks/useMenuLanguages";
 
+type TextBind = {
+  value: string;
+  inputRef: React.RefObject<HTMLTextAreaElement | HTMLInputElement>;
+  onChange: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+  inputProps: {
+    onKeyDown: React.KeyboardEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+    onPaste: React.ClipboardEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+    onCut: React.ClipboardEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+    onSelect: React.FormEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+    onCompositionStart: React.CompositionEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+    onCompositionEnd: React.CompositionEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+  };
+};
+
 interface InputTextProps {
-  inputText: string;
-  setInputText: (value: string) => void;
+  textBind: TextBind;
   setTranslations: React.Dispatch<React.SetStateAction<Translation[]>>;
   hoveredIndices: textIndices;
 }
 
-const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslations, hoveredIndices}) => {
+const InputText: React.FC<InputTextProps> = ({ textBind, setTranslations, hoveredIndices }) => {
+  const inputRef = textBind.inputRef;                   // <-- use the hook ref
+  const inputText = textBind.value;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
   const [selectedText, setSelectedText] = useState<{ text: string; start: number; end: number }>({ text: "", start: 0, end: 0 });
   
-  const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
+  // const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
 
   const { loading, error, parents, groups } = useMenuLanguages();
   const [submenuAnchor, setSubmenuAnchor] = useState<null | HTMLElement>(null);
@@ -86,10 +102,10 @@ const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslat
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    setInputText(e.target.value);
-    setTranslations([]);
-  };
+  // const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+  //   setInputText(e.target.value);
+  //   setTranslations([]);
+  // };
 
   const openSubmenu = (e: React.MouseEvent<HTMLElement>, hasVariants: boolean, parent: ParentEntry) => {
     if (hasVariants) {
@@ -112,10 +128,14 @@ const InputText: React.FC<InputTextProps> = ({inputText,setInputText,setTranslat
         fullWidth
         placeholder="Write your text here"
         variant="outlined"
-        value={inputText}
-        inputRef={inputRef}
-        onChange={handleInputChange}
+        // value={inputText}
+        // inputRef={inputRef}
+        // onChange={handleInputChange}
         onMouseUp={handleOpenMenu}
+        value={textBind.value}
+        onChange={textBind.onChange}
+        inputRef={textBind.inputRef}
+        inputProps={textBind.inputProps}
         onDragStart={(e) => e.preventDefault()}
         sx={
           hoveredIndices.endIndex !== 0

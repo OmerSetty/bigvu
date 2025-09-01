@@ -8,6 +8,8 @@ import Paper from "@mui/material/Paper";
 import { theme } from "./ThemeProviderConfig";
 import CustomAppBar from "./components/CustomAppBar";
 import InputText from "./components/InputText";
+import { useUndoableText } from "./hooks/useUndoableText";
+import { detectLanguage } from "./api/detectLanguage";
 
 export type textIndices = {
   startIndex: number;
@@ -23,15 +25,37 @@ export type Translation = {
 };
 
 function App() {
-
-  const [inputText, setInputText] = useState('');
+  // const [inputText, setInputText] = useState('');
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [curHoveredTextIndices, setCurHoveredTextIndices] = useState<textIndices>({ startIndex: 0, endIndex: 0 });
-
-  useEffect(() => {
-    
-  }, [curHoveredTextIndices]);
+  const [detectedLanguage, setDetectedLanguage] = useState<string>("");
   
+  const {
+    value: inputText,
+    bind: textBind,
+    undo, redo,
+    canUndo, canRedo,
+    setFromOutside,
+  } = useUndoableText("", {
+    debounceMs: 300,
+    onUserEdit: () => {
+      setTranslations([]);
+    },
+  });
+  
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      if (inputText.trim()) {
+        detectLanguage(inputText)
+          .then(setDetectedLanguage)
+          .catch(() => setDetectedLanguage("Error"));
+      } else {
+        setDetectedLanguage("");
+      }
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [inputText]);
+
   const handleHover = (indices: textIndices) => {
     console.log({indices});
     setCurHoveredTextIndices(indices);
@@ -45,7 +69,13 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Box sx={{ flexGrow: 1 }}>
-        <CustomAppBar wordsAmount={inputText.split(' ').filter((w) => w != '').length}/>
+        <CustomAppBar
+          onUndo={undo}
+          onRedo={redo}
+          undoDisabled={!canUndo}
+          redoDisabled={!canRedo}
+          wordsAmount={inputText.split(' ').filter((w) => w != '').length}
+          detectedLanguage={detectedLanguage}/>
         <Box sx={{ py: 3, display: "flex", justifyContent: "center" }}>
           <Container maxWidth="sm" disableGutters>
             <Box
@@ -57,7 +87,7 @@ function App() {
               }}
             >
               
-            <InputText inputText={inputText} setInputText={setInputText} setTranslations={setTranslations} hoveredIndices={curHoveredTextIndices}/>
+            <InputText textBind={{ ...textBind, inputRef: textBind.inputRef as React.RefObject<HTMLTextAreaElement | HTMLInputElement> }} setTranslations={setTranslations} hoveredIndices={curHoveredTextIndices}/>
 
             <Typography variant="translationsHeadline" sx={{ mt: 3 }}>
               Translations
