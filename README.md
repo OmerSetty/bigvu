@@ -24,8 +24,8 @@ A React application for text translation and language detection, featuring undo/
 ## 1. Clone the Repository
 
 ```sh
-git clone https://github.com/your-username/bigvu-project.git
-cd bigvu-project/bigvu
+git clone https://github.com/omersetty/bigvu.git
+cd bigvu
 ```
 
 ---
