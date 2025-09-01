@@ -1,117 +1,46 @@
-# BIGVU Translation App
+# Getting Started with Create React App
 
-A React application for text translation and language detection, featuring undo/redo, language menus, and a modern Material-UI interface.
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
----
+## Available Scripts
 
-## Features
+In the project directory, you can run:
 
-- **Text input** with undo/redo support
-- **Language detection** via API
-- **Translation** to multiple languages
-- **Context menu** for language selection
-- **Material-UI** design
+### `npm start`
 
----
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-## Prerequisites
+The page will reload if you make edits.\
+You will also see any lint errors in the console.
 
-- [Node.js](https://nodejs.org/) (v18 or newer recommended)
-- [npm](https://www.npmjs.com/) (comes with Node.js) or [yarn](https://yarnpkg.com/)
+### `npm test`
 
----
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-## 1. Clone the Repository
+### `npm run build`
 
-```sh
-git clone https://github.com/your-username/bigvu-project.git
-cd bigvu-project/bigvu
-```
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
 
----
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
 
-## 2. Install Dependencies
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-Using npm:
+### `npm run eject`
 
-```sh
-npm install
-```
+**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
 
-Or with yarn:
+If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-```sh
-yarn install
-```
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
 
----
+You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
-## 3. Run the Application
+## Learn More
 
-```sh
-npm start
-```
-or
-```sh
-yarn start
-```
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-- The app will open at [http://localhost:3000](http://localhost:3000) by default.
-
----
-
-## 4. Build for Production
-
-```sh
-npm run build
-```
-or
-```sh
-yarn build
-```
-
-- The production-ready files will be in the `build/` directory.
-
----
-
-## 5. Project Structure
-
-```
-src/
-  api/                # API calls (language detection, translation)
-  components/         # React components (AppBar, InputText, etc.)
-  hooks/              # Custom React hooks
-  icons/              # SVG icons
-  styles/             # MUI style helpers
-  App.tsx             # Main app container
-  ThemeProviderConfig.ts # MUI theme setup
-```
-
----
-
-## 6. Troubleshooting
-
-- **API errors:** If you encounter issues with language detection or translation, check your internet connection or API usage limits.
-- **Port in use:** If port 3000 is busy, you can specify another port:  
-  ```sh
-  PORT=4000 npm start
-  ```
-- **TypeScript errors:** Ensure all dependencies are installed and your Node version is up to date.
-
----
-
-## 7. Customization
-
-- **Theme:** Edit `src/ThemeProviderConfig.ts` for colors and typography.
-- **Languages:** Update language lists in `src/hooks/useMenuLanguages.ts`.
-
----
-
-## License
-
-This project is for educational/demo purposes.  
-For commercial use, please check API terms and add your own license.
-
----
-
-**Enjoy using the BIGVU
+To learn React, check out the [React documentation](https://reactjs.org/).
