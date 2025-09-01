@@ -10,13 +10,9 @@ export async function detectLanguage(text: string) {
       body: JSON.stringify({text})
   };
   const response = await fetch(url, options);
-  console.log({response});
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const res = await response.text();
-  console.log({res});
   const jsonObj = JSON.parse(res);
-  console.log({jsonObj});
-  console.log(jsonObj['source_lang']);
 
   return jsonObj['source_lang'];
 }
