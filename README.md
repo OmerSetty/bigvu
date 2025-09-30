@@ -1,4 +1,4 @@
-# BIGVU Translation App
+# Translation App
 
 A React application for text translation and language detection, featuring undo/redo, language menus, and a modern Material-UI interface.
 
@@ -114,4 +114,4 @@ For commercial use, please check API terms and add your own license.
 
 ---
 
-**Enjoy using the BIGVU Translation App!**
+**Enjoy using the Translation App!**
